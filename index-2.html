@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AILAACC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AILAACC · U.E.G.P. N° 195 · Chaco">
+<meta property="og:description" content="Acompañamiento a personas con discapacidad en cada etapa.">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#E8621E;--orange-hover:#D15518;--orange-dark:#C04A10;--orange-glow:rgba(232,98,30,.55);--yellow:#F4BE2A;--yellow-soft:#FFF5D6;--green:#39A63A;--green-hover:#2E8C2E;--green-glow:rgba(57,166,58,.45);--cream:#FFF7F0;--cream-warm:#FFF0E5;--cream-green:#F0F9F0;--cream-yellow:#FFF9E8;--ink:#1F1B16;--ink-soft:#6B6057;--white:#FFFFFF;--radius:20px;--radius-lg:30px;--max:1140px;--shadow:0 20px 48px -16px rgba(31,27,22,.18);--shadow-sm:0 8px 24px -12px rgba(31,27,22,.16);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.7;font-weight:450;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'DM Sans',system-ui,sans-serif;line-height:1.1;font-weight:700;letter-spacing:-0.03em}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:14px;z-index:999;font-weight:700;transition:top .2s;font-size:.95rem}
+.skip:focus{top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.98rem;padding:14px 26px;border-radius:60px;border:none;cursor:pointer;text-decoration:none;transition:all .3s cubic-bezier(.4,0,.2,1);line-height:1.2}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 10px 28px -10px var(--orange-glow)}
+.btn-primary:hover{background:var(--orange-hover);transform:translateY(-3px);box-shadow:0 16px 36px -8px var(--orange-glow)}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 10px 28px -10px var(--green-glow)}
+.btn-wa:hover{background:var(--green-hover);transform:translateY(-3px);box-shadow:0 16px 36px -8px var(--green-glow)}
+.btn-outline{background:transparent;color:var(--ink);border:2.5px solid var(--ink)}
+.btn-outline:hover{background:var(--ink);color:var(--cream);transform:translateY(-3px)}
+.btn-nav{background:#fff;color:#5C2208;font-weight:600;font-size:.9rem;padding:10px 22px;border:none;box-shadow:none}
+.btn-nav:hover{background:var(--cream);transform:translateY(-2px)}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(57,166,58,.5)}70%{box-shadow:0 0 0 12px rgba(57,166,58,0)}100%{box-shadow:0 0 0 0 rgba(57,166,58,0)}}
+.btn-wa-pulse{animation:pulse-ring 2.5s ease infinite}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:#5C2208;border-bottom:1px solid rgba(255,255,255,.08);transition:box-shadow .3s}
+header.scrolled{box-shadow:0 4px 24px -6px rgba(42,18,6,.35)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;padding-block:14px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));max-width:var(--max);margin:0 auto;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg.logo{width:44px;height:44px;flex:none;transition:transform .3s}
+.brand:hover svg.logo{transform:rotate(-8deg) scale(1.08)}
+.brand-text b{font-family:'DM Sans',system-ui,sans-serif;font-size:1.55rem;font-weight:700;color:#fff;display:block;line-height:1}
+.brand-text small{font-size:.62rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.nav-menu{display:flex;align-items:center;gap:32px}
+.nav-menu a{text-decoration:none;font-weight:500;font-size:.95rem;color:rgba(255,255,255,.78);position:relative;transition:color .3s}
+.nav-menu a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:2.5px;background:#fff;border-radius:9px;transition:width .3s cubic-bezier(.4,0,.2,1)}
+.nav-menu a:hover::after{width:100%}
+.nav-menu a:hover{color:#fff}
+.nav-menu a.active{color:#fff;font-weight:600}
+.nav-menu a.active::after{width:100%}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:24px;height:2.5px;background:#fff;border-radius:9px;margin:5px 0;transition:.3s}
+.hero{position:relative;padding:clamp(80px,14vw,160px) 0 clamp(60px,10vw,100px);overflow:hidden;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(80px,14vw,160px))}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 80% 70% at 10% 20%,rgba(244,190,42,.28),transparent),radial-gradient(ellipse 60% 60% at 85% 30%,rgba(57,166,58,.18),transparent),radial-gradient(ellipse 70% 60% at 50% 80%,rgba(232,98,30,.16),transparent);background-color:var(--cream-warm)}
+.hero-shape{position:absolute;border-radius:50%;z-index:1;pointer-events:none;opacity:.5}
+.hero-shape-1{width:300px;height:300px;top:-60px;right:-50px;background:radial-gradient(circle,rgba(244,190,42,.3),transparent 65%);animation:float-y 8s ease-in-out infinite}
+.hero-shape-2{width:200px;height:200px;bottom:20px;left:-40px;background:radial-gradient(circle,rgba(57,166,58,.25),transparent 65%);animation:float-y 10s ease-in-out infinite reverse}
+.hero-shape-3{width:120px;height:120px;top:40%;left:45%;background:radial-gradient(circle,rgba(232,98,30,.2),transparent 65%);animation:float-y 7s ease-in-out infinite 1s}
+@keyframes float-y{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.hero .wrap{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:20px;max-width:18ch}
+.hero h1 .accent{color:var(--orange);font-style:italic;position:relative}
+.hero h1 .accent::after{content:'';position:absolute;left:0;bottom:2px;width:100%;height:8px;background:rgba(244,190,42,.35);border-radius:4px;z-index:-1}
+.hero .lead{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--ink-soft);font-weight:500;max-width:52ch;margin:0 auto 30px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.color-bar{display:flex;height:6px}.color-bar span{flex:1}
+.section{padding:clamp(60px,9vw,100px) 0}
+.sec-label{display:inline-block;font-weight:750;letter-spacing:.15em;text-transform:uppercase;font-size:.76rem;color:var(--green);margin-bottom:12px}
+.sec-title{font-size:clamp(2rem,3.6vw,2.9rem);margin-bottom:14px}
+.sec-subtitle{color:var(--ink-soft);font-size:1.08rem;font-weight:500;max-width:52ch}
+.sec-header{margin-bottom:48px}
+.services-section{background:var(--cream-warm)}
+.svc-timeline{display:flex;flex-direction:column;gap:0;position:relative;max-width:800px;margin:0 auto}
+.svc-item{display:grid;grid-template-columns:72px 1fr;gap:0;position:relative;cursor:pointer}
+.svc-step{display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.svc-step-num{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:1.1rem;color:#fff;transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s}
+.svc-item:hover .svc-step-num{transform:scale(1.12);box-shadow:0 6px 20px -4px rgba(0,0,0,.2)}
+.svc-step-line{width:3px;flex:1;min-height:20px;border-radius:3px}
+.svc-item:last-of-type .svc-step-line{display:none}
+.svc-body{padding:12px 0 40px 20px}
+.svc-tag{display:inline-block;font-weight:750;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:60px;margin-bottom:10px}
+.svc-body h3{font-size:1.3rem;margin-bottom:8px;transition:color .3s}
+.svc-body p{color:var(--ink-soft);font-weight:500;font-size:.95rem;max-width:50ch;line-height:1.6}
+.svc-body .svc-detail{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.4,0,.2,1),opacity .4s;opacity:0}
+.svc-item.open .svc-detail{max-height:200px;opacity:1}
+.svc-detail-inner{padding-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.svc-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:60px;font-size:.82rem;font-weight:600;background:var(--white);border:1.5px solid rgba(31,27,22,.08);color:var(--ink);box-shadow:0 2px 8px -4px rgba(31,27,22,.1)}
+.svc-pill svg{width:14px;height:14px;flex:none;opacity:.6}
+.c-orange .svc-step-num{background:linear-gradient(135deg,var(--orange),var(--orange-hover))}.c-orange .svc-step-line{background:linear-gradient(to bottom,var(--orange),rgba(232,98,30,.15))}.c-orange .svc-tag{background:rgba(232,98,30,.08);color:var(--orange)}.c-orange h3{color:var(--orange-dark)}
+.c-green .svc-step-num{background:linear-gradient(135deg,var(--green),var(--green-hover))}.c-green .svc-step-line{background:linear-gradient(to bottom,var(--green),rgba(57,166,58,.15))}.c-green .svc-tag{background:rgba(57,166,58,.08);color:var(--green)}.c-green h3{color:var(--green-hover)}
+.c-yellow .svc-step-num{background:linear-gradient(135deg,#E5AD10,#C79300)}.c-yellow .svc-step-line{background:linear-gradient(to bottom,#E5AD10,rgba(244,190,42,.15))}.c-yellow .svc-tag{background:rgba(244,190,42,.12);color:#9A7700}.c-yellow h3{color:#9A7700}
+.c-blue .svc-step-num{background:linear-gradient(135deg,#4A90D9,#3570B0)}.c-blue .svc-step-line{background:linear-gradient(to bottom,#4A90D9,rgba(74,144,217,.15))}.c-blue .svc-tag{background:rgba(74,144,217,.08);color:#4A90D9}.c-blue h3{color:#3570B0}
+.c-purple .svc-step-num{background:linear-gradient(135deg,#8B5CF6,#6D3FD0)}.c-purple .svc-step-line{background:linear-gradient(to bottom,#8B5CF6,rgba(139,92,246,.15))}.c-purple .svc-tag{background:rgba(139,92,246,.08);color:#8B5CF6}.c-purple h3{color:#6D3FD0}
+.svc-cta-banner{background:linear-gradient(155deg,var(--orange) 0%,var(--orange-hover) 100%);border-radius:var(--radius);padding:36px 32px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.svc-cta-banner h3{color:#fff;font-size:1.35rem;margin:0}
+.svc-cta-banner p{color:rgba(255,255,255,.85);font-weight:500;font-size:.95rem;margin:4px 0 0}
+.svc-cta-banner .btn{background:var(--white);color:var(--orange);font-weight:750;box-shadow:none}
+.svc-cta-banner .btn:hover{background:var(--cream);transform:translateY(-2px)}
+.about-section{background:var(--cream-yellow)}
+.about-compact{max-width:720px;margin:0 auto;text-align:center}
+.about-compact .sec-title{margin-bottom:20px}
+.about-compact p{color:var(--ink-soft);font-weight:500;font-size:1.06rem;margin-bottom:14px}
+.about-compact .about-year{display:inline-flex;align-items:center;gap:12px;background:var(--white);border-radius:60px;padding:10px 24px;font-weight:700;font-size:.95rem;box-shadow:var(--shadow-sm);margin-top:8px}
+.about-compact .about-year .yr{font-family:'DM Sans',system-ui,sans-serif;font-size:1.5rem;font-weight:700;color:var(--orange);line-height:1}
+.gradient-line{height:4px;border-radius:4px;margin:48px auto 0;width:120px;background:linear-gradient(90deg,var(--yellow),var(--green),var(--orange),var(--yellow));background-size:300% 100%;animation:gradient-move 4s linear infinite}
+@keyframes gradient-move{to{background-position:-300% 0}}
+.stats-bar{background:linear-gradient(135deg,var(--orange-dark) 0%,var(--orange) 50%,#D97A2A 100%);padding:56px 0;position:relative;overflow:hidden}
+.stats-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 50%,rgba(244,190,42,.2),transparent 40%),radial-gradient(circle at 85% 50%,rgba(255,255,255,.08),transparent 40%);pointer-events:none}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;z-index:1;text-align:center}
+.stat-item{color:#fff}
+.stat-num{font-family:'DM Sans',system-ui,sans-serif;font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:700;color:var(--yellow);display:block;line-height:1;font-variant-numeric:tabular-nums}
+.stat-label{font-weight:700;font-size:.9rem;color:rgba(255,255,255,.85);margin-top:8px}
+.stat-divider{position:absolute;top:15%;height:70%;width:1px;background:rgba(255,255,255,.18)}
+.stat-divider:nth-of-type(1){left:25%}.stat-divider:nth-of-type(2){left:50%}.stat-divider:nth-of-type(3){left:75%}
+.sedes-section{background:var(--cream-green)}
+.sedes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sede-card{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm);border:1px solid rgba(31,27,22,.04);display:flex;flex-direction:column;gap:4px;transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s}
+.sede-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.sede-card h3{font-size:1.2rem;color:var(--orange);margin-bottom:4px}
+.sede-card .address{display:flex;align-items:flex-start;gap:8px;font-weight:600;color:var(--ink-soft);font-size:.94rem;margin-bottom:2px}
+.sede-card .address svg{width:17px;height:17px;flex:none;margin-top:3px;color:var(--green)}
+.sede-card .hours{font-size:.84rem;font-weight:700;color:var(--ink-soft);background:var(--cream);padding:5px 12px;border-radius:10px;display:inline-block;width:fit-content;margin:4px 0}
+.sede-card .wa-btns{margin-top:auto;padding-top:12px;display:flex;flex-direction:column;gap:7px}
+.wa-link{display:inline-flex;align-items:center;gap:8px;background:rgba(57,166,58,.1);color:var(--green-hover);font-weight:750;padding:9px 15px;border-radius:60px;text-decoration:none;font-size:.92rem;transition:all .3s}
+.wa-link:hover{background:var(--green);color:#fff;transform:translateX(4px)}
+.wa-link svg{width:17px;height:17px;flex:none;fill:currentColor}
+.sede-card.sede-more{background:linear-gradient(155deg,var(--green) 0%,var(--green-hover) 100%);color:#fff}
+.sede-card.sede-more h3{color:#fff}.sede-card.sede-more p{color:rgba(255,255,255,.88);font-weight:600;font-size:.94rem}
+.sede-card.sede-more .wa-link{background:rgba(255,255,255,.18);color:#fff}
+.sede-card.sede-more .wa-link:hover{background:rgba(255,255,255,.32);transform:translateX(4px)}
+.cta-block{background:var(--ink);color:var(--cream);text-align:center;border-radius:var(--radius-lg);padding:clamp(44px,7vw,76px) 28px;position:relative;overflow:hidden}
+.cta-block::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 18% 25%,rgba(244,190,42,.15),transparent 40%),radial-gradient(circle at 80% 75%,rgba(57,166,58,.15),transparent 40%);pointer-events:none}
+.cta-block>*{position:relative;z-index:2}
+.cta-block h2{font-size:clamp(1.9rem,3.6vw,2.8rem);margin-bottom:12px}
+.cta-block h2 em{color:var(--yellow);font-style:italic}
+.cta-block p{color:rgba(245,242,232,.78);font-weight:500;font-size:1.06rem;max-width:44ch;margin:0 auto 26px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{background:var(--cream-yellow);padding:50px 0 28px;border-top:1px solid rgba(31,27,22,.07)}
+.foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.foot-info{max-width:32ch}.foot-info .brand{margin-bottom:12px}
+.foot-info p{color:var(--ink-soft);font-weight:500;font-size:.94rem}
+.foot-col h4{font-weight:750;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.foot-col a{display:block;text-decoration:none;font-weight:600;color:var(--ink);margin-bottom:8px;font-size:.95rem;transition:.2s}
+.foot-col a:hover{color:var(--orange);transform:translateX(3px)}
+.foot-ig{text-align:center;margin-top:28px;padding-top:24px;border-top:1px solid rgba(31,27,22,.08)}
+.ig-handle{display:inline-flex;align-items:center;gap:8px;font-weight:750;color:var(--orange);text-decoration:none;font-size:1.05rem;transition:color .3s}
+.ig-handle:hover{color:var(--orange-hover)}
+.ig-handle svg{width:22px;height:22px}
+.foot-bottom{border-top:1px solid rgba(31,27,22,.08);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--ink-soft);font-size:.84rem;font-weight:600}
+.reveal{opacity:1;transform:translateY(28px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-scale{opacity:1;transform:scale(.92);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal-scale.visible{opacity:1;transform:none}
+.stagger>*{opacity:1;transform:translateY(24px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
+.stagger.visible>*{opacity:1;transform:none}
+.stagger.visible>*:nth-child(1){transition-delay:0s}.stagger.visible>*:nth-child(2){transition-delay:.08s}.stagger.visible>*:nth-child(3){transition-delay:.16s}.stagger.visible>*:nth-child(4){transition-delay:.24s}.stagger.visible>*:nth-child(5){transition-delay:.32s}.stagger.visible>*:nth-child(6){transition-delay:.40s}
+@media(max-width:960px){.sedes-grid{grid-template-columns:1fr 1fr}.stats-grid{grid-template-columns:repeat(2,1fr);gap:28px}.stat-divider{display:none}.nav-menu{display:none;position:absolute;top:72px;left:0;right:0;background:#5C2208;padding:20px 28px;flex-direction:column;gap:16px;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 8px 24px -6px rgba(42,18,6,.4)}.nav-menu.open{display:flex}.hamburger{display:block}.nav-actions .btn-nav{display:none}}
+@media(max-width:640px){body{font-size:16px}.sedes-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}.hero-btns .btn{flex:1 1 100%;justify-content:center}.brand-text b{font-size:1.3rem}.svc-item{grid-template-columns:52px 1fr}.svc-step-num{width:44px;height:44px;font-size:.95rem}.svc-cta-banner{flex-direction:column;text-align:center}}
+.wa-float{position:fixed;bottom:20px;right:max(20px,env(safe-area-inset-right,0px));z-index:90;width:58px;height:58px;border-radius:50%;background:#23803F;color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(35,128,63,.4);transition:transform .3s,box-shadow .3s;text-decoration:none}.wa-float:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(35,128,63,.55)}.wa-float svg{width:28px;height:28px;fill:currentColor}
+@media(max-width:960px){.nav-actions .btn-nav{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}.reveal,.reveal-scale,.stagger>*{opacity:1!important;transform:none!important}}
+</style>
+<a href="#main" class="skip">Saltar al contenido principal</a>
+<header>
+<nav class="nav-bar" aria-label="Principal">
+<a href="#inicio" class="brand" aria-label="AILAACC - Inicio"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><circle cx="33" cy="35" r="11" fill="#F4BE2A"/><circle cx="67" cy="37" r="9.5" fill="#39A63A"/><path d="M50 28c2.5 12 8 24 13 32-5-2-21-2-26 0 5-8 10.5-20 13-32Z" fill="#E8621E"/><circle cx="50" cy="71" r="8.5" fill="#E8621E"/></svg><span class="brand-text"><b>AILAACC</b><small>U.E.G.P. N&deg; 195</small></span></a>
+<div class="nav-menu" id="navMenu"><a href="#inicio">Inicio</a><a href="#nosotros">Sobre nosotros</a><a href="#servicios">Servicios</a><a href="#sedes">Sedes</a><a href="https://wa.me/5493644359654?text=Hola%20AILAACC%2C%20quisiera%20consultar%20por%20sus%20servicios." target="_blank" rel="noopener">Contacto</a></div>
+<div class="nav-actions"><a href="https://wa.me/5493644359654?text=Hola%20AILAACC%2C%20quisiera%20consultar%20por%20sus%20servicios." target="_blank" rel="noopener" class="btn btn-nav">Consultar</a></div>
+<button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+</nav>
+</header>
+<main id="main">
+<section class="hero" id="inicio">
+<div class="hero-bg" aria-hidden="true"></div>
+<div class="hero-shape hero-shape-1" aria-hidden="true"></div>
+<div class="hero-shape hero-shape-2" aria-hidden="true"></div>
+<div class="hero-shape hero-shape-3" aria-hidden="true"></div>
+<div class="wrap">
+<div class="hero-content reveal visible">
+<h1>Acompañamiento a personas con <span class="accent">discapacidad</span> en cada etapa</h1>
+<p class="lead">Brindamos formación integral e inclusiva a niños, adolescentes y jóvenes con discapacidad en la provincia del Chaco, junto a sus familias y su comunidad.</p>
+<div class="hero-btns">
+<a href="#servicios" class="btn btn-primary">Conocé nuestros servicios <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="#sedes" class="btn btn-outline">Dónde estamos</a>
+</div>
+</div>
+</div>
+</section>
+<div class="color-bar" aria-hidden="true"><span style="background:var(--orange)"></span><span style="background:var(--yellow)"></span><span style="background:var(--green)"></span><span style="background:var(--orange)"></span></div>
+<section class="section services-section" id="servicios">
+<div class="wrap">
+<div class="sec-header reveal">
+<span class="sec-label">Lo que hacemos</span>
+<h2 class="sec-title">Cinco servicios pensados para cada etapa.</h2>
+<p class="sec-subtitle">Cada acompañamiento se diseña según las necesidades del niño y su familia, en grupos reducidos y con un equipo interdisciplinario.</p>
+</div>
+<div class="svc-timeline stagger">
+<div class="svc-item c-orange open" onclick="this.classList.toggle('open')">
+<div class="svc-step"><div class="svc-step-num">01</div><div class="svc-step-line"></div></div>
+<div class="svc-body"><span class="svc-tag">CET</span><h3>Centro Educativo Terapéutico</h3><p>Propuesta pedagógica y terapéutica integrada, con currícula adaptada a las posibilidades de cada estudiante.</p><div class="svc-detail"><div class="svc-detail-inner"><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5"/></svg>Grupos reducidos</span><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M5 8a7 7 0 0 1 14 0c0 3-2 4-2 6H7c0-2-2-3-2-6Z"/></svg>Equipo interdisciplinario</span><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>Currícula adaptada</span></div></div></div>
+</div>
+<div class="svc-item c-green" onclick="this.classList.toggle('open')">
+<div class="svc-step"><div class="svc-step-num">02</div><div class="svc-step-line"></div></div>
+<div class="svc-body"><span class="svc-tag">SAIE</span><h3>Apoyo a la Integración Escolar</h3><p>Acompañamiento del alumno integrado en la escuela común, en articulación con docentes y equipo directivo.</p><div class="svc-detail"><div class="svc-detail-inner"><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Z"/><path d="M7 10v5c0 1 2 3 5 3s5-2 5-3v-5"/></svg>Articulación escolar</span><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/></svg>Inclusión en aula común</span></div></div></div>
+</div>
+<div class="svc-item c-yellow" onclick="this.classList.toggle('open')">
+<div class="svc-step"><div class="svc-step-num">03</div><div class="svc-step-line"></div></div>
+<div class="svc-body"><span class="svc-tag">Temprana</span><h3>Estimulación Temprana</h3><p>Detección y abordaje oportuno del desarrollo en la primera infancia, previo al ingreso escolar.</p><div class="svc-detail"><div class="svc-detail-inner"><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 8v4l2 2"/><circle cx="12" cy="12" r="9"/></svg>Detección temprana</span><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87"/><circle cx="12" cy="7" r="4"/></svg>Primera infancia</span></div></div></div>
+</div>
+<div class="svc-item c-blue" onclick="this.classList.toggle('open')">
+<div class="svc-step"><div class="svc-step-num">04</div><div class="svc-step-line"></div></div>
+<div class="svc-body"><span class="svc-tag">Transporte</span><h3>Servicio de Transporte</h3><p>Traslado adaptado desde y hacia cada sede, facilitando el acceso cotidiano a los servicios.</p><div class="svc-detail"><div class="svc-detail-inner"><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="6" width="15" height="11" rx="2"/><path d="M16 10l5-3v10l-5-3Z"/></svg>Vehículos adaptados</span><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg>Ida y vuelta diaria</span></div></div></div>
+</div>
+<div class="svc-item c-purple" onclick="this.classList.toggle('open')">
+<div class="svc-step"><div class="svc-step-num">05</div><div class="svc-step-line"></div></div>
+<div class="svc-body"><span class="svc-tag">Diagnóstico</span><h3>Departamento de Diagnóstico</h3><p>Evaluación interdisciplinaria que orienta el diagnóstico y define el plan de abordaje más adecuado.</p><div class="svc-detail"><div class="svc-detail-inner"><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>Evaluación integral</span><span class="svc-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 14l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Plan personalizado</span></div></div></div>
+</div>
+</div>
+<div class="svc-cta-banner reveal">
+<div><h3>¿No sabés qué servicio necesitás?</h3><p>Contanos la situación y te orientamos.</p></div>
+<a href="https://wa.me/5493644359654?text=Hola%20AILAACC%2C%20quisiera%20consultar%20por%20sus%20servicios." target="_blank" rel="noopener" class="btn">Escribinos</a>
+</div>
+</div>
+</section>
+<section class="section about-section" id="nosotros">
+<div class="wrap">
+<div class="about-compact reveal">
+<span class="sec-label">Quiénes somos</span>
+<h2 class="sec-title">Un centro de salud y educación nacido en el Chaco.</h2>
+<p>AILAACC nació en febrero de 2014 como un centro de salud y educación con el objetivo de brindar una formación integral e inclusiva a niños, niñas, adolescentes y jóvenes con discapacidad.</p>
+<p>Buscamos garantizar el derecho a la educación, entendiendo que las posibilidades de cada chico mejoran cuando trabajamos en conjunto, modificando las condiciones del entorno y reduciendo las barreras para el aprendizaje y la participación.</p>
+<div class="about-year"><span class="yr" data-count="10">+10</span><span>Años acompañando familias en el Chaco</span></div>
+</div>
+</div>
+<div class="gradient-line"></div>
+</section>
+<div class="stats-bar">
+<div class="wrap">
+<div class="stats-grid stagger visible" style="position:relative">
+<span class="stat-divider" aria-hidden="true"></span><span class="stat-divider" aria-hidden="true"></span><span class="stat-divider" aria-hidden="true"></span>
+<div class="stat-item"><span class="stat-num" data-target="6">0</span><span class="stat-label">Sedes en Chaco</span></div>
+<div class="stat-item"><span class="stat-num" data-target="160" data-prefix="+">0</span><span class="stat-label">Colaboradores</span></div>
+<div class="stat-item"><span class="stat-num" data-target="370" data-prefix="+">0</span><span class="stat-label">Alumnos</span></div>
+<div class="stat-item"><span class="stat-num" data-target="10" data-prefix="+">0</span><span class="stat-label">Años de experiencia</span></div>
+</div>
+</div>
+</div>
+<section class="section sedes-section" id="sedes">
+<div class="wrap">
+<div class="sec-header reveal">
+<span class="sec-label">Dónde encontrarnos</span>
+<h2 class="sec-title">Estamos cerca tuyo en todo el Chaco.</h2>
+<p class="sec-subtitle">Escribinos por WhatsApp a la sede más cercana para conocer los servicios o coordinar una entrevista.</p>
+</div>
+<div class="sedes-grid stagger">
+<article class="sede-card"><h3>Pcia. Roque Sáenz Peña</h3><p class="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Calle 14 entre 13 y 11 (centro)</p><span class="hours">🕗 08:00–13:00 y 16:00–20:00</span><div class="wa-btns"><a class="wa-link" href="https://wa.me/5493644359654" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>3644-359654</a></div></article>
+<article class="sede-card"><h3>Charata</h3><p class="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Calle Almirante Brown 195</p><div class="wa-btns"><a class="wa-link" href="https://wa.me/5493731534119" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>3731-534119</a></div></article>
+<article class="sede-card"><h3>Tres Isletas</h3><p class="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Carlos Alberdi 372</p><div class="wa-btns"><a class="wa-link" href="https://wa.me/5493644562754" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>3644-562754</a></div></article>
+<article class="sede-card"><h3>Quitilipi</h3><p class="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>La Pampa 320</p><div class="wa-btns"><a class="wa-link" href="https://wa.me/5493644616729" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>3644-616729</a><a class="wa-link" href="https://wa.me/5493644748478" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>3644-748478</a></div></article>
+<article class="sede-card"><h3>Villa Ángela</h3><p class="address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Calle Perón 547</p><div class="wa-btns"><a class="wa-link" href="https://wa.me/5493735473282" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>3735-473282</a></div></article>
+<article class="sede-card sede-more"><h3>Y muchas más</h3><p>También tenemos equipos en Machagai, Pampa del Infierno, Avía Terai, Pcia. de la Plaza, Fuerte Esperanza y Las Breñas.</p><div class="wa-btns"><a class="wa-link" href="https://instagram.com/ailaacc_sp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Consultá por tu localidad</a></div></article>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="wrap">
+<div class="cta-block reveal-scale">
+<h2>¿Querés saber más sobre <em>AILAACC</em>?</h2>
+<p>Estamos para acompañarte. Escribinos por WhatsApp o seguinos en Instagram para conocer nuestro día a día.</p>
+<div class="cta-actions">
+<a href="https://wa.me/5493644359654" target="_blank" rel="noopener" class="btn btn-wa"><svg style="width:20px;height:20px;fill:currentColor;flex:none" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Z"/></svg>Escribinos por WhatsApp</a>
+<a href="https://instagram.com/ailaacc_sp" target="_blank" rel="noopener" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>Seguinos en Instagram</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<div class="foot-top">
+<div class="foot-info"><a href="#inicio" class="brand" aria-label="AILAACC"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><circle cx="33" cy="35" r="11" fill="#F4BE2A"/><circle cx="67" cy="37" r="9.5" fill="#39A63A"/><path d="M50 28c2.5 12 8 24 13 32-5-2-21-2-26 0 5-8 10.5-20 13-32Z" fill="#E8621E"/><circle cx="50" cy="71" r="8.5" fill="#E8621E"/></svg><span class="brand-text"><b>AILAACC</b><small>U.E.G.P. N&deg; 195</small></span></a><p>Centro de educación, salud e inclusión para niños, adolescentes y jóvenes con discapacidad. Chaco, Argentina.</p></div>
+<div class="foot-col"><h4>Navegación</h4><a href="#inicio">Inicio</a><a href="#nosotros">Sobre nosotros</a><a href="#servicios">Servicios</a><a href="#sedes">Sedes</a></div>
+<div class="foot-col"><h4>Servicios</h4><a href="#servicios">Estimulación Temprana</a><a href="#servicios">Inclusión Escolar</a><a href="#servicios">Centro Educativo Terapéutico</a><a href="#servicios">Transporte</a><a href="#servicios">Diagnóstico</a></div>
+</div>
+<div class="foot-ig"><a class="ig-handle" href="https://instagram.com/ailaacc_sp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>@ailaacc_sp</a></div>
+<div class="foot-bottom"><span>&copy; <span id="yr"></span> AILAACC &middot; U.E.G.P. N&deg; 195 &middot; Chaco, Argentina</span><span>Ser diferentes nos hace únicos. 🧡</span></div>
+</div>
+</footer>
+<a href="https://wa.me/5493644359654?text=Hola%20AILAACC%2C%20quisiera%20consultar%20por%20sus%20servicios." target="_blank" rel="noopener" class="wa-float" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.5-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.2.6-1.8.9-2 .2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.7 1.7c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.3.1.1.1.5-.1 1Z"/></svg></a>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var hamburger=document.getElementById('hamburger'),navMenu=document.getElementById('navMenu');
+hamburger.addEventListener('click',function(){var o=navMenu.classList.toggle('open');hamburger.setAttribute('aria-expanded',o)});
+navMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){navMenu.classList.remove('open');hamburger.setAttribute('aria-expanded','false')})});
+var header=document.querySelector('header');
+window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+var navLinks=document.querySelectorAll('.nav-menu a[href^="#"]');
+var sections=[];navLinks.forEach(function(a){var id=a.getAttribute('href').slice(1);var s=document.getElementById(id);if(s)sections.push({el:s,link:a})});
+function updateActiveNav(){var scrollY=window.scrollY+100;var active=null;sections.forEach(function(s){if(s.el.offsetTop<=scrollY)active=s});navLinks.forEach(function(a){a.classList.remove('active')});if(active)active.link.classList.add('active')}
+window.addEventListener('scroll',updateActiveNav,{passive:true});updateActiveNav();
+if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+var obs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target)}})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-scale,.stagger').forEach(function(el){obs.observe(el)});
+var cObs=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.querySelectorAll('[data-target]').forEach(function(n){var t=parseInt(n.getAttribute('data-target')),p=n.getAttribute('data-prefix')||'',d=1800,s=performance.now();function step(now){var pr=Math.min((now-s)/d,1),ea=1-Math.pow(1-pr,3);n.textContent=p+Math.floor(ea*t);if(pr<1)requestAnimationFrame(step);else n.textContent=p+t}requestAnimationFrame(step)});cObs.unobserve(x.target)}})},{threshold:.3});
+document.querySelectorAll('.stats-grid,.about-year').forEach(function(el){cObs.observe(el)});
+window.addEventListener('scroll',function(){var y=window.scrollY,s=document.querySelectorAll('.hero-shape');if(y<800){s[0].style.transform='translateY('+(y*-.15)+'px)';s[1].style.transform='translateY('+(y*.1)+'px)';s[2].style.transform='translateY('+(y*-.08)+'px)'}},{passive:true});
+}else{
+document.querySelectorAll('.reveal,.reveal-scale,.stagger').forEach(function(el){el.classList.add('visible')});
+document.querySelectorAll('[data-target]').forEach(function(n){n.textContent=(n.getAttribute('data-prefix')||'')+n.getAttribute('data-target')});
+}
+</script>
+</head>
+<body></body>
+</html>
